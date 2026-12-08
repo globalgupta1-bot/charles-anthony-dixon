@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e0d">
+  <meta name="description" content="Play Studio Signal, a rhythm game from the Charles Anthony Dixon artist experience.">
+  <title>Studio Signal | Charles Anthony Dixon</title>
+  <link rel="stylesheet" href="./assets/studio-signal.css">
+  <script src="./assets/studio-signal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#game">Skip to game</a>
+  <header class="site-bar">
+    <a class="site-brand" href="./index.html#studio">Charles Anthony Dixon</a>
+    <a class="site-return" href="./index.html#studio">Back to the artist site</a>
+  </header>
+
+  <main>
+    <div class="scene">
+      <picture aria-hidden="true">
+        <source media="(max-width: 48rem)" srcset="./assets/red-studio-800.webp">
+        <img src="./assets/red-studio-1600.webp" width="1600" height="1197" alt="" fetchpriority="high">
+      </picture>
+      <div class="scene-copy">
+        <h1>Studio Signal</h1>
+        <p>Catch the pulse as it crosses the center line.</p>
+      </div>
+    </div>
+
+    <section class="deck" id="game" aria-label="Studio Signal game" tabindex="-1">
+      <div class="game-content" hidden>
+        <div class="deck-top">
+          <dl class="scoreboard" aria-label="Round score">
+            <div>
+              <dt>Cue</dt>
+              <dd id="cue-count">0 <span>/ 8</span></dd>
+            </div>
+            <div>
+              <dt>Score</dt>
+              <dd id="score-count">0 <span>/ 800</span></dd>
+            </div>
+          </dl>
+          <div class="settings">
+            <button id="sound-toggle" class="utility-button" type="button" aria-pressed="false">
+              <span class="toggle-light" aria-hidden="true"></span>Sound
+            </button>
+            <button id="timing-toggle" class="utility-button" type="button" aria-pressed="false">
+              <span class="toggle-light" aria-hidden="true"></span>Easier timing
+            </button>
+          </div>
+        </div>
+
+        <div id="meter" class="meter" aria-hidden="true">
+          <div class="meter-scale"></div>
+          <div class="meter-track"></div>
+          <div class="meter-center"></div>
+          <div id="pulse" class="meter-pulse" hidden></div>
+          <div id="cue-word" class="cue-word"></div>
+        </div>
+
+        <div class="deck-bottom">
+          <div class="feedback" id="feedback" role="status" aria-atomic="true">
+            <strong id="feedback-title">Ready to play?</strong>
+            <span id="feedback-detail">Eight pulses per round.</span>
+          </div>
+          <div class="game-actions">
+            <button id="pause-button" class="utility-button pause-button" type="button" disabled>Pause</button>
+            <button id="action-button" class="action-button" type="button" aria-keyshortcuts="Space">Start round</button>
+          </div>
+        </div>
+        <p class="key-hint">Tap the button or press <kbd>Space</kbd>.</p>
+      </div>
+      <noscript>
+        <p class="no-script">Enable JavaScript to play Studio Signal.</p>
+      </noscript>
+    </section>
+  </main>
+</body>
+</html>
